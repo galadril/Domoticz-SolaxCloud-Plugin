@@ -1,5 +1,5 @@
 """
-<plugin key="Domoticz-SolaxCloud-Plugin" name="Domoticz SolaxCloud Plugin" author="Mark Heinis" version="0.0.4" wikilink="http://www.domoticz.com/wiki/plugins/plugin.html" externallink="https://github.com/galadril/Domoticz-SolaxCloud-Plugin">
+<plugin key="Domoticz-SolaxCloud-Plugin" name="Domoticz SolaxCloud Plugin" author="Mark Heinis" version="0.0.5" wikilink="http://www.domoticz.com/wiki/plugins/plugin.html" externallink="https://github.com/galadril/Domoticz-SolaxCloud-Plugin">
     <description>
         Plugin for retrieving and updating inverter data from SolaxCloud (API v2).
     </description>
@@ -70,7 +70,7 @@ class SolaxPlugin:
         }
 
         try:
-            response = requests.post(self.api_url, json=payload, headers=headers)
+            response = requests.post(self.api_url, json=payload, headers=headers, timeout=10)
             response.raise_for_status()
             data = response.json()
             if not data.get("success"):
